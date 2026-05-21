@@ -1,0 +1,8 @@
+{
+  "name": "EcoVending",
+  "description": "Premium smart locker vending machines and automated retail solutions for modern businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
