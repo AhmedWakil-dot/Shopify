@@ -21,7 +21,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Compact, High-Margin Automated Retailer',
     description: 'The definitive solution for premium high-value items, electronic accessories, custom merchandise, vapes, cosmetics, or hotel convenience essentials. Designed to fit in tight corridors, active lobbies, or boutique shop fronts.',
     basePrice: 2850,
-    image: '/src/assets/images/vending_machine_36_1779361639196.png',
+    image: 'https://images.unsplash.com/photo-1590247813693-5541d1c609fd?q=80&w=600&auto=format&fit=crop',
     popular: false,
     category: 'Full-Stand',
     specs: {
@@ -39,7 +39,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'The Ultimate Automated Retail Standard',
     description: 'Our most sought-after machine, balancing an extensive inventory with a highly visual grid display. Suited for busy transportation centres, popular retail malls, university campuses, and residential complexes.',
     basePrice: 3950,
-    image: '/src/assets/images/vending_machine_60_1779361659553.png',
+    image: 'https://images.unsplash.com/photo-1574634534894-89d7576c8259?q=80&w=600&auto=format&fit=crop',
     popular: true,
     category: 'Full-Stand',
     specs: {
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Maximum Capacity, Unmatched Presence',
     description: 'A structural double-bay beast constructed for extremely high-volume automated retail or click-and-collect fulfillment. Provides modular locker shelves that can be resized quickly to suit oversized parcels or items.',
     basePrice: 5950,
-    image: '/src/assets/images/vending_machine_120_1779361678712.png',
+    image: 'https://images.unsplash.com/photo-1601597111158-2fceff270190?q=80&w=600&auto=format&fit=crop',
     popular: false,
     category: 'Full-Stand',
     specs: {
@@ -75,7 +75,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Ultra-Thin Wall Mounted Automated Retail',
     description: 'Engineering excellence minimized to fit directly onto wall partitions, structural pillars, or outdoor posts. Excellent for compact nightlife, office corridors, fitness gyms, or hotel guest quarters where footprint is critical.',
     basePrice: 1650,
-    image: '/src/assets/images/mounted_machine_1779361696868.png',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop',
     popular: false,
     category: 'Mounted',
     specs: {
