@@ -97,7 +97,8 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Apex Fitness & Gyms Ltd',
     quote: 'We replaced our old traditional coil vending machines with two EcoVending 60-slot lockers. It elevated our lobby instantly. We now sell premium sports protein tubs, shakers, and electronic earbuds with zero staff intervention. Revenue rose by 210% in six months.',
     rating: 5,
-    logoText: 'APEX'
+    logoText: 'APEX',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop'
   },
   {
     id: 't-2',
@@ -106,7 +107,8 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Metropoint Co-Working Spaces',
     quote: 'The Mounted Slimline units are absolute game-changers. We have them mounted on every floor offering tech accessories, cables, and organic fuel snacks. The telemetry alerts us only when a slot is empty, saving our facilities team valuable time.',
     rating: 5,
-    logoText: 'METRO'
+    logoText: 'METRO',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop'
   },
   {
     id: 't-3',
@@ -115,7 +117,8 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'GreenRoute Hubs UK',
     quote: 'The Custom Vinyl Wrap branding EcoVending created for our brand was pristine. They helped us configure the lockers to accept odd-shaped sustainable goods, and the Nayax contactless payment terminal works brilliantly with zero dropouts.',
     rating: 5,
-    logoText: 'GREENROUTE'
+    logoText: 'GREENROUTE',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop'
   }
 ];
 

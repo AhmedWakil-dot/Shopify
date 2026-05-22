@@ -31,14 +31,14 @@ export default function Calculator() {
     <section id="calculator" className="py-20 sm:py-28 bg-[#f0f2ea] border-b border-[#d1d9cf]/50 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Typography */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">FINANCIAL MODELING</span>
-          <h2 className="serif text-3xl sm:text-4xl font-bold text-[#1a241a] tracking-tight">
-            Calculate Your Vending Profit & ROI
+        <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">SPACE LEASING</span>
+          <h2 className="serif text-3xl font-bold text-[#1a241a] tracking-tight">
+            Rent or Lease Income Estimator
           </h2>
           <div className="w-16 h-1 bg-[#4a5d4a] mx-auto rounded-full mt-2" />
-          <p className="text-[#5a6b5a] text-sm sm:text-base leading-relaxed">
-            Drag the sliders to estimate how many sales your location can trigger, your expected net business margins, and when you can pay back the machine capital.
+          <p className="text-[#5a6b5a] text-sm leading-relaxed">
+            Estimate how much secure rental income your floor space can generate, or calculate yields when leasing a locker from us.
           </p>
         </div>
 

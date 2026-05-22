@@ -39,9 +39,19 @@ export default function Testimonials() {
 
               {/* Author Row */}
               <div className="pt-5 border-t border-[#d1d9cf]/60 flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-[#1a241a]">{t.name}</p>
-                  <p className="text-[10px] text-[#5a6b5a] font-mono tracking-wide mt-0.5">{t.role}</p>
+                <div className="flex items-center space-x-3 text-left">
+                  {t.avatar && (
+                    <img
+                      src={t.avatar}
+                      alt={t.name}
+                      className="w-10 h-10 rounded-full object-cover border border-[#d1d9cf] shrink-0"
+                      referrerPolicy="no-referrer"
+                    />
+                  )}
+                  <div>
+                    <p className="text-xs font-bold text-[#1a241a]">{t.name}</p>
+                    <p className="text-[10px] text-[#5a6b5a] font-mono tracking-wide mt-0.5">{t.role}</p>
+                  </div>
                 </div>
 
                 <div className="px-2.5 py-1 bg-[#f0f2ea] rounded-md border border-[#d1d9cf] text-[10px] font-bold text-[#4a5d4a] font-mono shadow-inner tracking-wider">

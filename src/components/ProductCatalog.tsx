@@ -92,14 +92,14 @@ export default function ProductCatalog({ onAddToCart }: ProductCatalogProps) {
     <section id="catalog" className="py-20 bg-[#fdfcf8] relative border-b border-[#d1d9cf]/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Text */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">PRODUCT SHOWROOM</span>
-          <h2 className="serif text-3xl sm:text-4xl font-bold text-[#1a241a] tracking-tight">
-            Our Automated Retail Fleet
+        <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">SMART LOCKERS</span>
+          <h2 className="serif text-3xl font-bold text-[#1a241a] tracking-tight">
+            Lease a Smart Locker
           </h2>
           <div className="w-16 h-1 bg-[#4a5d4a] mx-auto rounded-full mt-2" />
-          <p className="text-[#5a6b5a] text-sm sm:text-base leading-relaxed">
-            Select a base machine size and interactively configure your external wraps, security extensions, and cash terminals with instant transparent pricing.
+          <p className="text-[#5a6b5a] text-sm leading-relaxed">
+            Select an automated, cashless unit size customized with options matching your brand. Check technical details or configure your build below.
           </p>
         </div>
 

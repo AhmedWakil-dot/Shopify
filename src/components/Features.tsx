@@ -44,14 +44,14 @@ export default function Features() {
     <section id="features" className="py-20 sm:py-28 bg-[#f0f2ea] relative border-b border-[#d1d9cf]/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Text */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">ENGINEERING EXCELLENCE</span>
-          <h2 className="serif text-3xl sm:text-4xl font-bold text-[#1a241a] tracking-tight">
-            Designed for Reliability, Built for Cashless Operations
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">STRESS-FREE LEASING</span>
+          <h2 className="serif text-3xl font-bold text-[#1a241a] tracking-tight">
+            How Location Leasing Works
           </h2>
           <div className="w-16 h-1 bg-[#4a5d4a] mx-auto rounded-full mt-2" />
-          <p className="text-[#5a6b5a] text-sm sm:text-base leading-relaxed">
-            Every EcoVending machine is built with precision, fusing state-of-the-art secure mechanical lockers with highly intuitive touch interfaces and 4G cloud operations.
+          <p className="text-[#5a6b5a] text-sm leading-relaxed">
+            We handle delivery, contactless telemetry configuration, and automated restock management. Turn 1m² into pure passive returns.
           </p>
         </div>
 
@@ -81,6 +81,60 @@ export default function Features() {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* Placement Sectors Stock Showcase Row */}
+        <div className="mt-20 space-y-8">
+          <div className="text-center max-w-xl mx-auto space-y-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">PRIME SPACES WANTED</span>
+            <h3 className="serif text-2xl sm:text-3xl font-bold text-[#1a241a]">Target Locations We Rent</h3>
+            <p className="text-[#5a6b5a] text-sm">We rent 1–2m² floor plots. Earn steady monthly rental payments for hosting our cashless smart vending lockers.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {[
+              {
+                title: "Fitness & Gym Lobbies",
+                img: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=600&auto=format&fit=crop",
+                products: "Whey blends, energy pods, gym gear, and sports hydration.",
+                tagline: "Active Spaces"
+              },
+              {
+                title: "Office Co-Working Hubs",
+                img: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600&auto=format&fit=crop",
+                products: "Smart charge kits, cords, organic fuel snacks, and hot drip cups.",
+                tagline: "Tech Lobbies"
+              },
+              {
+                title: "Hotels & Lodging Halls",
+                img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop",
+                products: "Premium travel supplies, dental kits, sleep aids, and snacks.",
+                tagline: "Elevator Halls"
+              }
+            ].map((sector, index) => (
+              <div key={index} className="bg-white border border-[#d1d9cf] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all group">
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={sector.img}
+                    alt={sector.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                  <span className="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">
+                    {sector.tagline}
+                  </span>
+                </div>
+                <div className="p-5 text-left space-y-2">
+                  <h4 className="serif text-base font-bold text-[#1a241a]">{sector.title}</h4>
+                  <p className="text-xs text-[#5a6b5a] leading-relaxed">
+                    <strong className="text-[#4a5d4a] font-mono uppercase tracking-wide text-[9px] block mb-0.5">What We Stock:</strong>
+                    {sector.products}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Value badges banner */}

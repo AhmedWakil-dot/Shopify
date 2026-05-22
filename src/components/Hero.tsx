@@ -11,9 +11,9 @@ export default function Hero({ onScrollToSection }: HeroProps) {
       {/* Dynamic Ambient Background */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_smart_vending_1779361618793.png"
+          src="https://images.unsplash.com/photo-1517502884422-41eaaced0168?q=80&w=1600&auto=format&fit=crop"
           alt="State of the art automated retail lounge"
-          className="w-full h-full object-cover opacity-15 scale-105 select-none"
+          className="w-full h-full object-cover opacity-[0.11] scale-105 select-none"
           referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-linear-to-t from-[#fdfcf8] via-[#fdfcf8]/90 to-transparent" />
@@ -34,14 +34,14 @@ export default function Hero({ onScrollToSection }: HeroProps) {
 
             {/* Display Typography Heading */}
             <h1 className="serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1a241a] leading-tight">
-              Transform Spare Space into <br/>
+              We Rent Floor Space <br/>
               <span className="italic text-[#7c9070] font-normal">
-                Passive Revenue
+                For Smart Vending
               </span>
             </h1>
 
-            <p className="text-lg text-[#5a6b5a] max-w-2xl leading-relaxed">
-              We engineer ultra-premium, interactive smart locker machines and wall-mounted units for gyms, hotels, co-working offices, and travel terminal hubs across the United Kingdom. Perfect product visibility, cashless security, and zero daily overhead.
+            <p className="text-base text-[#5a6b5a] max-w-xl leading-relaxed">
+              Earn reliable passive income. We rent 1–2m² of spare floor space to place smart lockers, or we lease fully cashless smart machines directly to you.
             </p>
 
             {/* Stats row inside hero */}
@@ -63,30 +63,44 @@ export default function Hero({ onScrollToSection }: HeroProps) {
             {/* Click CTA Triggers */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <button
-                onClick={() => onScrollToSection('catalog')}
+                onClick={() => onScrollToSection('contact')}
                 className="px-8 py-4 bg-[#4a5d4a] hover:bg-[#3c4a3c] text-[#fdfcf8] font-semibold rounded-xl shadow-md shadow-[#4a5d4a]/10 flex items-center justify-center space-x-2 transition-all hover:translate-y-[-2px] cursor-pointer"
               >
-                <span>View Smart Machines</span>
+                <span>Rent Your Space to Us</span>
                 <ArrowRight className="w-5 h-5 text-[#fdfcf8]" />
               </button>
 
               <button
-                onClick={() => onScrollToSection('calculator')}
+                onClick={() => onScrollToSection('catalog')}
                 className="px-8 py-4 bg-transparent hover:bg-[#e9edde]/50 text-[#4a5d4a] font-semibold rounded-xl border-2 border-[#d1d9cf] flex items-center justify-center space-x-2 transition-all hover:translate-y-[-2px] cursor-pointer"
               >
-                <span>Calculate Your ROI</span>
+                <span>Lease a Smart Locker</span>
               </button>
             </div>
           </div>
 
           {/* Side Glassmorphic Spec Card */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-md bg-white/60 backdrop-blur-md border border-[#d1d9cf] rounded-2xl p-6 sm:p-8 shadow-md relative">
-              <div className="absolute top-0 right-0 p-4">
+            <div className="w-full max-w-md bg-white/60 backdrop-blur-md border border-[#d1d9cf] rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden flex flex-col animate-fade-in">
+              <div className="absolute top-4 right-4 z-10">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#7c9070] animate-ping inline-block" />
               </div>
 
-              <h3 className="serif text-lg font-bold text-[#1a241a] mb-6 flex items-center space-x-2">
+              {/* Placement Stock Showcase */}
+              <div className="relative h-48 w-full rounded-xl overflow-hidden mb-6 border border-[#d1d9cf]/80 shadow-xs group shrink-0">
+                <img
+                  src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=650&auto=format&fit=crop"
+                  alt="Modern athletic health club lounge with EcoVending smart locker placement"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                <span className="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider font-mono shadow-xs">
+                  Active fitness lounge placement
+                </span>
+              </div>
+
+              <h3 className="serif text-lg font-bold text-[#1a241a] mb-5 flex items-center space-x-2">
                 <Cpu className="w-5 h-5 text-[#4a5d4a]" />
                 <span>The Smart Locker Standard</span>
               </h3>

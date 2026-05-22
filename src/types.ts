@@ -52,6 +52,7 @@ export interface Testimonial {
   quote: string;
   rating: number;
   logoText: string;
+  avatar?: string;
 }
 
 export interface FAQItem {

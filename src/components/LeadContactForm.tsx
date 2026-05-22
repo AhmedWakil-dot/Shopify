@@ -78,29 +78,29 @@ export default function LeadContactForm() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch max-w-6xl mx-auto">
           {/* Info Column (5 cols) */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8 text-[#1a241a]">
-            <div className="space-y-6">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">UK WIDE COVERAGE</span>
-              <h2 className="serif text-3xl sm:text-4xl font-bold text-[#1a241a] tracking-tight leading-tight">
-                Schedule Your Free Site & Survey Consultation
+            <div className="space-y-4">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">PARTNER WITH US</span>
+              <h2 className="serif text-3xl font-bold text-[#1a241a] tracking-tight leading-tight">
+                Rent Your Space or Lease a Machine
               </h2>
               <div className="w-12 h-1 bg-[#4a5d4a] rounded-full" />
               <p className="text-[#5a6b5a] text-sm leading-relaxed">
-                Connect with an EcoVending logistics planner today. We will physically evaluate your floor space, review electrical sockets coordinates, model expected monthly margins, and present lease pricing terms.
+                Have premium floor space to rent out, or want to lease a smart locker? Submit details below for an instant custom proposal.
               </p>
             </div>
-
+ 
             {/* Quick benefits row */}
-            <div className="space-y-5 bg-[#f0f2ea]/70 border border-[#d1d9cf]/80 p-5 rounded-2xl">
+            <div className="space-y-4 bg-[#f0f2ea]/70 border border-[#d1d9cf]/80 p-4 rounded-xl">
               {[
-                { title: 'Zero Site Booking Fee', desc: 'Our survey and custom vinyl proofs are 100% free of obligations.' },
-                { title: 'UK-Wide Technicians', desc: 'Deployments, repairs, and support dispatches are coordinated directly in Britain.' },
-                { title: 'merchant account support', desc: 'We assist with Nayax and merchant merchant setups for instant bank transfers.' }
+                { title: 'We Pay Space Rent', desc: 'We rent 1–2m² floor plots and pay guaranteed monthly rental fees.' },
+                { title: 'Zero Overhead Care', desc: 'Free site survey, delivery, assembly, and cloud management support.' },
+                { title: 'Instant Card Payouts', desc: 'Contactless payments settled directly to your chosen account.' }
               ].map((b, i) => (
-                <div key={i} className="flex gap-3">
-                  <span className="bg-[#4a5d4a] text-[#fdfcf8] font-extrabold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">✓</span>
+                <div key={i} className="flex gap-2.5 items-start">
+                  <span className="text-[#4a5d4a] font-bold text-sm shrink-0">✓</span>
                   <div>
                     <h4 className="text-xs font-bold text-[#1a241a] capitalize">{b.title}</h4>
-                    <p className="text-[11px] text-[#5a6b5a] mt-0.5 leading-normal">{b.desc}</p>
+                    <p className="text-[10px] text-[#5a6b5a] leading-tight mt-0.5">{b.desc}</p>
                   </div>
                 </div>
               ))}
@@ -151,7 +151,7 @@ export default function LeadContactForm() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <h3 className="serif text-base font-bold text-[#1a241a] mb-2 flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-[#4a5d4a]" />
-                    <span>Submit Free Site Survey Registration</span>
+                    <span>Request Rent Offer or Lease Proposal</span>
                   </h3>
 
                   {/* Fields group */}
@@ -299,7 +299,7 @@ export default function LeadContactForm() {
                     className="w-full py-4 bg-[#4a5d4a] hover:bg-[#3c4a3c] text-[#fdfcf8] font-bold rounded-xl shadow-md mt-4 flex items-center justify-center space-x-2 text-sm transition-colors cursor-pointer"
                     disabled={isSubmitting}
                   >
-                    <span>{isSubmitting ? 'Transmitting Registration Details...' : 'Request Free On-Site Survey Now'}</span>
+                    <span>{isSubmitting ? 'Submitting...' : 'Get Rent & Lease Proposal'}</span>
                   </button>
                 </form>
               )}
