@@ -1,0 +1,181 @@
+<section class="py-20 lg:py-28 bg-[#fdfcf8] relative border-b border-[#d1d9cf]/40 overflow-hidden min-h-[85vh] flex items-center">
+  <!-- Dynamic Ambient Background with customizable image selection -->
+  <div class="absolute inset-0 z-0">
+    {%- if section.settings.bg_image != blank -%}
+      <img
+        src="{{ section.settings.bg_image | image_url: width: 1600 }}"
+        alt="{{ section.settings.title }}"
+        class="w-full h-full object-cover opacity-[0.11] scale-105 select-none"
+      >
+    {%- else -%}
+      <img
+        src="https://images.unsplash.com/photo-1517502884422-41eaaced0168?q=80&w=1600&auto=format&fit=crop"
+        alt="State of the art automated retail lounge"
+        class="w-full h-full object-cover opacity-[0.11] scale-105 select-none"
+      >
+    {%- endif -%}
+    <div class="absolute inset-0 bg-transparent bg-gradient-to-t from-[#fdfcf8] via-[#fdfcf8]/90 to-transparent"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Copy Column -->
+      <div class="lg:col-span-7 space-y-6 text-left">
+        <div class="inline-flex items-center space-x-2 bg-[#e9edde] border border-[#d1d9cf] px-3.5 py-1.5 rounded-full select-none">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4a5d4a] animate-pulse"></span>
+          <span class="text-xs font-mono uppercase tracking-wider text-[#4a5d4a] font-bold">{{ section.settings.sub_badge }}</span>
+        </div>
+
+        <h1 class="serif text-4xl sm:text-5xl lg:text-6.5xl font-bold tracking-tight text-[#1a241a] leading-tight">
+          {{ section.settings.title_part1 }} <br/>
+          <span class="italic text-[#7c9070] font-normal">
+            {{ section.settings.title_part2 }}
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#5a6b5a] max-w-xl leading-relaxed">
+          {{ section.settings.description }}
+        </p>
+
+        <!-- Dynamic CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+          <a href="#contact" class="px-8 py-4 bg-[#4a5d4a] hover:bg-[#3c4a3c] text-[#fdfcf8] font-semibold rounded-xl text-center shadow-md shadow-[#4a5d4a]/10 flex items-center justify-center space-x-2 transition-all hover:translate-y-[-2px]">
+            <span>{{ section.settings.button_rent_label }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#fdfcf8]"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+
+          <a href="#catalog" class="px-8 py-4 bg-transparent hover:bg-[#e9edde]/50 text-[#4a5d4a] text-center font-semibold rounded-xl border-2 border-[#d1d9cf] flex items-center justify-center space-x-2 transition-all hover:translate-y-[-2px]">
+            <span>{{ section.settings.button_lease_label }}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mockup Side Card Showcase -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-md bg-white/60 backdrop-blur-md border border-[#d1d9cf] rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden flex flex-col">
+          <div class="absolute top-4 right-4 z-10">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#7c9070] animate-ping inline-block"></span>
+          </div>
+
+          <!-- Placement Stock Showcase -->
+          <div class="relative h-48 w-full rounded-xl overflow-hidden mb-6 border border-[#d1d9cf]/80 shadow-xs group shrink-0">
+            {%- if section.settings.card_image != blank -%}
+              <img
+                src="{{ section.settings.card_image | image_url: width: 650 }}"
+                alt="Gym lounge mock placement"
+                class="w-full h-full object-cover"
+              >
+            {%- else -%}
+              <img
+                src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=650&auto=format&fit=crop"
+                alt="Modern athletic health club lounge with EcoVending smart locker placement"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              >
+            {%- endif -%}
+            <div class="absolute inset-0 bg-transparent bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+            <span class="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider font-mono shadow-xs">
+              {{ section.settings.card_badge }}
+            </span>
+          </div>
+
+          <h3 class="serif text-lg font-bold text-[#1a241a] mb-3 flex items-center space-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#4a5d4a]"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="9" x2="15" y1="18" y2="18"/><line x1="12" x2="12" y1="6" y2="14"/></svg>
+            <span>{{ section.settings.card_title }}</span>
+          </h3>
+          <p class="text-xs text-[#5a6b5a] leading-relaxed mb-4">
+            {{ section.settings.card_description }}
+          </p>
+
+          <div class="border-t border-[#d1d9cf]/60 pt-4 flex justify-between items-center text-[11px] font-mono font-bold text-[#5a6b5a]">
+            <span>LEASING FROM: £1,650</span>
+            <span class="text-[#4a5d4a]">SPACE RENT: ASSURED</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EcoVending Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Ambient Hero Background"
+    },
+    {
+      "type": "text",
+      "id": "sub_badge",
+      "label": "Top Sub-badge description",
+      "default": "EcoVending Partner Scheme"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "label": "Hero Main Heading Part 1",
+      "default": "We Rent Floor Space"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "label": "Hero Head Group Part 2 (Italicised)",
+      "default": "For Smart Vending"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Hero Primary Pitch Block",
+      "default": "Earn reliable passive income. We rent 1–2m² of spare floor space to place smart lockers, or we lease fully cashless smart machines directly to you."
+    },
+    {
+      "type": "text",
+      "id": "button_rent_label",
+      "label": "Button rent space description",
+      "default": "Rent Your Space to Us"
+    },
+    {
+      "type": "text",
+      "id": "button_lease_label",
+      "label": "Button lease units description",
+      "default": "Lease a Smart Locker"
+    },
+    {
+      "type": "header",
+      "content": "Side Showcase Card Customize"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "Card Visual Showcase placement"
+    },
+    {
+      "type": "text",
+      "id": "card_badge",
+      "label": "Card image badge tag",
+      "default": "Active fitness lounge placement"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Card title description",
+      "default": "The Smart Locker Standard"
+    },
+    {
+      "type": "textarea",
+      "id": "card_description",
+      "label": "Card text summary",
+      "default": "Fully managed and restocked with top-selling premium items by our UK operations team. Cashless, secure lockers with no daily maintenance duties."
+    }
+  ],
+  "presets": [
+    {
+      "name": "EcoVending Hero",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}

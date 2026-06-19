@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "We Rent Floor Space For Smart Vending",
+        "description": "Earn reliable passive income. We rent 1–2m² of spare floor space to place smart lockers, or we lease fully cashless smart machines directly to you.",
+        "button_rent_label": "Rent Your Space to Us",
+        "button_lease_label": "Lease a Smart Locker"
+      }
+    },
+    "features": {
+      "type": "features",
+      "settings": {
+        "title": "How Location Leasing Works",
+        "sub_badge": "STRESS-FREE LEASING",
+        "description": "We handle delivery, contactless telemetry configuration, and automated restock management. Turn 1m² into pure passive returns."
+      }
+    },
+    "catalog": {
+      "type": "product-catalog",
+      "settings": {
+        "title": "Lease a Smart Locker",
+        "description": "Select an automated, cashless unit size customized with options matching your brand. Check technical details or configure your build below."
+      }
+    },
+    "calculator": {
+      "type": "calculator",
+      "settings": {
+        "title": "Rent or Lease Income Estimator",
+        "description": "Estimate how much secure rental income your floor space can generate, or calculate yields when leasing a locker from us."
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "title": "Trusted by Leading UK Establishments"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "title": "Frequently Asked Queries"
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "title": "Rent Your Space or Lease a Machine"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "features",
+    "catalog",
+    "calculator",
+    "testimonials",
+    "faq",
+    "contact"
+  ]
+}

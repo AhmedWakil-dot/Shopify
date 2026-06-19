@@ -1,0 +1,186 @@
+<section id="features" class="py-20 sm:py-28 bg-[#f0f2ea] relative border-b border-[#d1d9cf]/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Title Block -->
+    <div class="text-center max-w-2xl mx-auto mb-16 space-y-2">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">{{ section.settings.sub_badge }}</span>
+      <h2 class="serif text-3xl font-bold text-[#1a241a] tracking-tight">
+        {{ section.settings.title }}
+      </h2>
+      <div class="w-16 h-1 bg-[#4a5d4a] mx-auto rounded-full mt-2"></div>
+      <p class="text-[#5a6b5a] text-sm leading-relaxed">
+        {{ section.settings.description }}
+      </p>
+    </div>
+
+    <!-- Step Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-20 text-left">
+      {%- assign step_1_title = "1. Site Consultation" -%}
+      {%- assign step_1_desc = "Submit your spare 1-2m² floor area coordinates. We do a remote survey to gauge customer footfall & specify power coordinates." -%}
+      {%- assign step_2_title = "2. Setup & Install" -%}
+      {%- assign step_2_desc = "We deliver and fully assemble your custom locker size. No upfront site fee. 4G global telemetry linked instantly." -%}
+      {%- assign step_3_title = "3. Automated Returns" -%}
+      {%- assign step_3_desc = "We pay you agreed fixed monthly rental payouts. For active machine leasers, payouts of item orders clear securely to your bank." -%}
+
+      <div class="bg-white border border-[#d1d9cf] p-6 rounded-2xl relative shadow-xs hover:shadow-md transition-shadow">
+        <h3 class="serif text-lg font-bold text-[#1a241a] mb-2">{{ step_1_title }}</h3>
+        <p class="text-xs text-[#5a6b5a] leading-relaxed">{{ step_1_desc }}</p>
+      </div>
+
+      <div class="bg-white border border-[#d1d9cf] p-6 rounded-2xl relative shadow-xs hover:shadow-md transition-shadow">
+        <h3 class="serif text-lg font-bold text-[#1a241a] mb-2">{{ step_2_title }}</h3>
+        <p class="text-xs text-[#5a6b5a] leading-relaxed">{{ step_2_desc }}</p>
+      </div>
+
+      <div class="bg-white border border-[#d1d9cf] p-6 rounded-2xl relative shadow-xs hover:shadow-md transition-shadow">
+        <h3 class="serif text-lg font-bold text-[#1a241a] mb-2">{{ step_3_title }}</h3>
+        <p class="text-xs text-[#5a6b5a] leading-relaxed">{{ step_3_desc }}</p>
+      </div>
+    </div>
+
+    <!-- Dynamic Segment showcase grid (using customizable blocks in Shopify) -->
+    <div class="mt-20 space-y-8">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <span class="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">PRIME SPACES WANTED</span>
+        <h3 class="serif text-2xl sm:text-3xl font-bold text-[#1a241a]">Target Locations We Rent</h3>
+        <p class="text-[#5a6b5a] text-sm">We rent 1–2m² floor plots. Earn steady monthly rental payments for hosting our cashless smart vending lockers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto text-left">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'location_block' -%}
+            <div class="bg-white border border-[#d1d9cf] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all group" {{ block.shopify_attributes }}>
+              <div class="relative h-48 overflow-hidden">
+                {%- if block.settings.img != blank -%}
+                  <img
+                    src="{{ block.settings.img| image_url: width: 600 }}"
+                    alt="{{ block.settings.title }}"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  >
+                {%- else -%}
+                  <img
+                    src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=600&auto=format&fit=crop"
+                    alt="Locker placement mock"
+                    class="w-full h-full object-cover"
+                  >
+                {%- endif -%}
+                <div class="absolute inset-0 bg-transparent bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                <span class="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">
+                  {{ block.settings.tagline }}
+                </span>
+              </div>
+              <div class="p-5 space-y-2">
+                <h4 class="serif text-base font-bold text-[#1a241a]">{{ block.settings.title }}</h4>
+                <p class="text-xs text-[#5a6b5a] leading-relaxed">
+                  <strong class="text-[#4a5d4a] font-mono uppercase tracking-wide text-[9px] block mb-0.5">What We Stock:</strong>
+                  {{ block.settings.items }}
+                </p>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <!-- Fallback location blocks -->
+          <div class="bg-white border border-[#d1d9cf] rounded-2xl overflow-hidden shadow-xs">
+            <div class="relative h-48 overflow-hidden bg-gray-200">
+              <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover"/>
+              <div class="absolute inset-0 bg-transparent bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">Active Spaces</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h4 class="serif text-base font-bold text-[#1a241a]">Fitness & Gym Lobbies</h4>
+              <p class="text-xs text-[#5a6b5a]"><strong class="text-[#4a5d4a] font-mono uppercase tracking-wide text-[9px] block">What We Stock:</strong> Whey blends, energy pods, gym gear, and sports hydration.</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#d1d9cf] rounded-2xl overflow-hidden shadow-xs">
+            <div class="relative h-48 overflow-hidden bg-gray-200">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover"/>
+              <div class="absolute inset-0 bg-transparent bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">Tech Lobbies</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h4 class="serif text-base font-bold text-[#1a241a]">Office Co-Working Hubs</h4>
+              <p class="text-xs text-[#5a6b5a]"><strong class="text-[#4a5d4a] font-mono uppercase tracking-wide text-[9px] block">What We Stock:</strong> Smart charge kits, cords, organic fuel snacks, and hot drip cups.</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#d1d9cf] rounded-2xl overflow-hidden shadow-xs">
+            <div class="relative h-48 overflow-hidden bg-gray-200">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover"/>
+              <div class="absolute inset-0 bg-transparent bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+              <span class="absolute bottom-3 left-3 bg-[#e9edde] text-[#4a5d4a] text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-mono">Elevator Halls</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h4 class="serif text-base font-bold text-[#1a241a]">Hotels & Lodging Halls</h4>
+              <p class="text-xs text-[#5a6b5a]"><strong class="text-[#4a5d4a] font-mono uppercase tracking-wide text-[9px] block">What We Stock:</strong> Premium travel supplies, dental kits, sleep aids, and snacks.</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EcoVending Features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub_badge",
+      "label": "Section Sub-Badge",
+      "default": "STRESS-FREE LEASING"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "How Location Leasing Works"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section short description",
+      "default": "We handle delivery, contactless telemetry configuration, and automated restock management. Turn 1m² into pure passive returns."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "location_block",
+      "name": "Target Location",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Location Title",
+          "default": "Gym Lobbies"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline Badge",
+          "default": "Active Gym Lobbies"
+        },
+        {
+          "type": "text",
+          "id": "items",
+          "label": "Items Stocked List",
+          "default": "Whey blends, energy pods, gym gear, and sports hydration."
+        },
+        {
+          "type": "image_picker",
+          "id": "img",
+          "label": "Location Picture"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EcoVending Features",
+      "category": "Features"
+    }
+  ]
+}
+{% endschema %}

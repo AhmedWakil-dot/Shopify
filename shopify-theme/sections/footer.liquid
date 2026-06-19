@@ -1,0 +1,71 @@
+<footer class="bg-[#f0f2ea] border-t border-[#d1d9cf] py-16 text-sans text-left">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+      
+      <!-- Logo Block (4 cols) -->
+      <div class="md:col-span-4 space-y-4">
+        <div class="flex items-center space-x-2.5">
+          <div class="bg-[#4a5d4a] text-white rounded p-1.5 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4.5 h-4.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 8c-1 4.5-4.5 8.5-9 10Z"/><path d="M19 2c-2.26 4.33-5.27 7.14-8 10"/></svg>
+          </div>
+          <span class="text-lg font-bold text-[#1a241a]">Eco<span class="text-[#7c9070]">vending</span> <span class="text-[9px] bg-[#d1d9cf]/40 text-[#4a5d4a] px-1 rounded">UK</span></span>
+        </div>
+        <p class="text-xs text-[#5a6b5a] leading-relaxed max-w-sm">
+          A leading provider of high-grade automated retail and cashless lockers across the United Kingdom. We turn unutilized square footage into guaranteed rental yield.
+        </p>
+        <p class="text-[10px] text-[#5a6b5a] font-mono select-all">
+          OPERATIONAL OFFICE: Unit 12, Industrial Estate, M16 0AA
+        </p>
+      </div>
+
+      <!-- Quick links (4 cols) -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="text-xs font-bold text-[#1a241a] uppercase font-mono tracking-wider">Quick Jump Links</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#features" class="text-[#5a6b5a] hover:text-[#1a241a] transition-all">Rent or Space Partners</a></li>
+          <li><a href="#catalog" class="text-[#5a6b5a] hover:text-[#1a241a] transition-all">Self-Service Lockers</a></li>
+          <li><a href="#calculator" class="text-[#5a6b5a] hover:text-[#1a241a] transition-all">Income Estimator model</a></li>
+          <li><a href="#faq" class="text-[#5a6b5a] hover:text-[#1a241a] transition-all">Common FAQs Response</a></li>
+        </ul>
+      </div>
+
+      <!-- Compliance blocks & guarantees (4 cols) -->
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="text-xs font-bold text-[#1a241a] uppercase font-mono tracking-wider">Trust & Safe Badges</h4>
+        <div class="space-y-3 bg-white p-4 rounded-xl border border-[#d1d9cf] text-[10px] text-[#5a6b5a] leading-normal font-mono">
+          <div class="flex items-center gap-2">
+            <span class="text-[#4a5d4a]">✔</span>
+            <span>NAYAX CONTACTLESS AUTHORIZED PARTNER</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[#4a5d4a]">✔</span>
+            <span>CO2 REDUCTION INITIATIVE INVOLVED</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[#4a5d4a]">✔</span>
+            <span>UK REGISTERED HARDWARE WARRANTY</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Legals -->
+    <div class="border-t border-[#d1d9cf] mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-[#5a6b5a] font-mono">
+      <p>© {{ 'now' | date: "%Y" }} {{ shop.name }}. All Rights Reserved. EcoVending automated retail systems UK.</p>
+      <div class="flex space-x-4">
+        <a href="#" class="hover:underline">Rental Scheme Terms</a>
+        <span class="text-[#d1d9cf]">|</span>
+        <a href="#" class="hover:underline">Privacy Policy</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "EcoVending Footer",
+  "settings": []
+}
+{% endschema %}

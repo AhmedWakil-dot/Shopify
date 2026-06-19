@@ -1,0 +1,139 @@
+<section class="py-20 bg-[#fdfcf8] relative border-b border-[#d1d9cf]/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-xl mx-auto mb-16 space-y-2">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">SUCCESS STORIES</span>
+      <h2 class="serif text-3xl font-bold text-[#1a241a] tracking-tight">{{ section.settings.title }}</h2>
+      <div class="w-16 h-1 bg-[#4a5d4a] mx-auto rounded-full mt-2"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial_block' -%}
+          <div class="bg-white border border-[#d1d9cf] rounded-2xl p-6 sm:p-8 shadow-xs hover:shadow-md transition-shadow text-left flex flex-col justify-between">
+            <div class="space-y-4">
+              <!-- Rating -->
+              <div class="flex space-x-1">
+                {%- for i in (1..5) -%}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#4a5d4a" class="w-4.5 h-4.5 text-[#4a5d4a]"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd" /></svg>
+                {%- endfor -%}
+              </div>
+              <p class="text-xs sm:text-sm text-[#1a241a] leading-relaxed italic">
+                "{{ block.settings.feedback }}"
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-[#d1d9cf]/60 mt-5 flex items-center justify-between">
+              <div class="flex items-center space-x-3 text-left">
+                {%- if block.settings.avatar != blank -%}
+                  <img src="{{ block.settings.avatar | image_url: width: 80 }}" alt="{{ block.settings.name }}" class="w-10 h-10 rounded-full object-cover border border-[#d1d9cf]">
+                {%- else -%}
+                  <div class="w-10 h-10 rounded-full bg-[#f0f2ea] border border-[#d1d9cf] flex items-center justify-center font-bold text-xs text-[#4a5d4a]">
+                    {{ block.settings.name | slice: 0 }}
+                  </div>
+                {%- endif -%}
+                <div>
+                  <p class="text-xs font-bold text-[#1a241a]">{{ block.settings.name }}</p>
+                  <p class="text-[10px] text-[#5a6b5a] font-mono tracking-wide mt-0.5">{{ block.settings.role }}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 bg-[#f0f2ea] rounded-md border border-[#d1d9cf] text-[10px] font-bold text-[#4a5d4a] font-mono tracking-wider">
+                {{ block.settings.location_tag }}
+              </span>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <!-- Fallback reviews -->
+        <div class="bg-white border border-[#d1d9cf] rounded-2xl p-6 shadow-xs text-left">
+          <p class="text-xs text-[#1a241a] italic leading-relaxed mb-4">"The 1.5 square meters has converted an eyesore pillar into £300 rent every month with absolutely zero upkeep or stock concerns."</p>
+          <div class="pt-4 border-t border-[#d1d9cf]/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-[#1a241a]">Sarah G.</p>
+              <p class="text-[9px] text-[#5a6b5a] font-mono mt-0.5">Asset Operations Lead</p>
+            </div>
+            <span class="px-2 py-0.5 bg-[#f0f2ea] rounded text-[9px] font-bold font-mono">Hotel Chain group</span>
+          </div>
+        </div>
+        <div class="bg-white border border-[#d1d9cf] rounded-2xl p-6 shadow-xs text-left">
+          <p class="text-xs text-[#1a241a] italic leading-relaxed mb-4">"We lease the Compact Pod for our gym lobby. Our fitness members get access to post-workout bars. Cashless checkout works like magic."</p>
+          <div class="pt-4 border-t border-[#d1d9cf]/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-[#1a241a]">Marcus K.</p>
+              <p class="text-[9px] text-[#5a6b5a] font-mono mt-0.5">Gym Studio Founder</p>
+            </div>
+            <span class="px-2 py-0.5 bg-[#f0f2ea] rounded text-[9px] font-bold font-mono">Elite Fitness</span>
+          </div>
+        </div>
+        <div class="bg-white border border-[#d1d9cf] rounded-2xl p-6 shadow-xs text-left">
+          <p class="text-xs text-[#1a241a] italic leading-relaxed mb-4">"Absolutely brilliant. We rent the hallway space and get steady monthly rentals without needing to lift a single finger."</p>
+          <div class="pt-4 border-t border-[#d1d9cf]/60 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-[#1a241a]">David L.</p>
+              <p class="text-[9px] text-[#5a6b5a] font-mono mt-0.5">Office Hub Manager</p>
+            </div>
+            <span class="px-2 py-0.5 bg-[#f0f2ea] rounded text-[9px] font-bold font-mono">HQ Workspace</span>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EcoVending Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Trusted by Leading UK Establishments"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial_block",
+      "name": "Review Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Client Name",
+          "default": "Sarah G."
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Client Role",
+          "default": "Commercial Operations Manager"
+        },
+        {
+          "type": "text",
+          "id": "location_tag",
+          "label": "Placement Location Tag",
+          "default": "Manchester Gym"
+        },
+        {
+          "type": "textarea",
+          "id": "feedback",
+          "label": "Review Text description",
+          "default": "The 1.5 square meters has converted an eyesore pillar into £300 rent every month with absolutely zero upkeep or stock concerns."
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Client Profile Photo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EcoVending Reviews",
+      "category": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

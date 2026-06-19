@@ -12,10 +12,12 @@ import FAQ from './components/FAQ';
 import LeadContactForm from './components/LeadContactForm';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
+import ShopifyThemeHub from './components/ShopifyThemeHub';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isShopifyOpen, setIsShopifyOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   // Load cart from localStorage on mount (safe client-side check)
@@ -133,6 +135,7 @@ export default function App() {
         onOpenCart={() => setIsCartOpen(true)}
         onScrollToSection={handleScrollToSection}
         activeSection={activeSection}
+        onOpenShopify={() => setIsShopifyOpen(true)}
       />
 
       {/* 2. Brand Hero Section */}
@@ -167,6 +170,12 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
+      />
+
+      {/* 11. Shopify Theme Integration and Exporter modal hub */}
+      <ShopifyThemeHub
+        isOpen={isShopifyOpen}
+        onClose={() => setIsShopifyOpen(false)}
       />
     </div>
   );

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { ShoppingBag, Phone, Menu, X, Leaf, CheckCircle } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Leaf, CheckCircle, Layers } from 'lucide-react';
 
 interface HeaderProps {
   cartCount: number;
   onOpenCart: () => void;
   onScrollToSection: (sectionId: string) => void;
   activeSection: string;
+  onOpenShopify: () => void;
 }
 
 export default function Header({
@@ -13,6 +14,7 @@ export default function Header({
   onOpenCart,
   onScrollToSection,
   activeSection,
+  onOpenShopify,
 }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -90,8 +92,16 @@ export default function Header({
           {/* Action Buttons */}
           <div className="hidden md:flex items-center space-x-4">
             <button
+              onClick={onOpenShopify}
+              className="flex items-center space-x-1.5 bg-emerald-700/10 text-emerald-800 hover:bg-emerald-700/15 hover:text-emerald-900 border border-[#d1d9cf] px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Shopify Theme Exporter</span>
+            </button>
+
+            <button
               onClick={() => handleLinkClick('contact')}
-              className="flex items-center space-x-1.5 text-[#5a6b5a] hover:text-[#1a241a] text-sm font-medium hover:underline transition"
+              className="flex items-center space-x-1.5 text-[#5a6b5a] hover:text-[#1a241a] text-sm font-medium hover:underline transition cursor-pointer"
             >
               <Phone className="w-4 h-4 text-[#4a5d4a]" />
               <span>Request Consultation</span>
@@ -158,6 +168,17 @@ export default function Header({
                 {link.label}
               </button>
             ))}
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenShopify();
+              }}
+              className="flex items-center space-x-2 text-emerald-800 text-base font-medium pt-2 border-b border-[#d1d9cf]/30 pb-3"
+            >
+              <Layers className="w-5 h-5 text-emerald-700" />
+              <span>Shopify Theme Exporter</span>
+            </button>
+
             <button
               onClick={() => handleLinkClick('contact')}
               className="flex items-center space-x-2 text-[#4a5d4a] text-base font-medium pt-2"

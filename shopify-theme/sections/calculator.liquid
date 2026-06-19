@@ -1,0 +1,153 @@
+<section id="calculator" class="py-20 sm:py-28 bg-[#f0f2ea] border-b border-[#d1d9cf]/50 relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
+      <span class="text-xs font-mono uppercase tracking-widest text-[#4a5d4a] font-bold">SPACE LEASING</span>
+      <h2 class="serif text-3xl font-bold text-[#1a241a] tracking-tight">
+        {{ section.settings.title }}
+      </h2>
+      <div class="w-16 h-1 bg-[#4a5d4a] mx-auto rounded-full mt-2"></div>
+      <p class="text-[#5a6b5a] text-sm leading-relaxed font-sans">
+        {{ section.settings.description }}
+      </p>
+    </div>
+
+    <!-- Estimator Card -->
+    <div class="max-w-4xl mx-auto bg-white border border-[#d1d9cf] rounded-3xl p-6 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 text-left">
+      <!-- Sliders Column -->
+      <div class="md:col-span-7 space-y-6">
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-bold text-[#1a241a]">Weekly Location Footfall</span>
+            <span class="font-mono text-xs font-bold text-[#4a5d4a] bg-[#e9edde] px-2.5 py-0.5 rounded" id="footfall-val">10,000 visitors</span>
+          </div>
+          <input type="range" id="footfall-input" min="1000" max="50000" step="500" value="10000" class="w-full accent-[#4a5d4a] cursor-pointer">
+          <p class="text-[10px] text-[#5a6b5a] mt-1 font-mono">Estimated weekly unique foot traffic passing of the location.</p>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-bold text-[#1a241a]">Conversion Rate %</span>
+            <span class="font-mono text-xs font-bold text-[#4a5d4a] bg-[#e9edde] px-2.5 py-0.5 rounded" id="conv-val">2.5% buying</span>
+          </div>
+          <input type="range" id="conv-input" min="0.5" max="8.0" step="0.1" value="2.5" class="w-full accent-[#4a5d4a] cursor-pointer">
+          <p class="text-[10px] text-[#5a6b5a] mt-1 font-mono">Percentage of total bypassers completing a cashless purchase lock.</p>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-bold text-[#1a241a]">Average Item Retail Value</span>
+            <span class="font-mono text-xs font-bold text-[#4a5d4a] bg-[#e9edde] px-2.5 py-0.5 rounded" id="value-val">£12.50</span>
+          </div>
+          <input type="range" id="value-input" min="2.00" max="45.00" step="0.50" value="12.50" class="w-full accent-[#4a5d4a] cursor-pointer">
+          <p class="text-[10px] text-[#5a6b5a] mt-1 font-mono">Standard retail prices of electronics, premium wellness or boutique travel bits loaded inside.</p>
+        </div>
+      </div>
+
+      <!-- Results Column -->
+      <div class="md:col-span-5 bg-[#fcfdf9] border border-[#d1d9cf] rounded-2xl p-6 flex flex-col justify-between space-y-6">
+        <div>
+          <span class="text-[9px] font-mono uppercase tracking-widest text-[#5a6b5a] block mb-1">PROPOSAL OPTIONS ESTIMATE</span>
+          <h3 class="serif text-xl font-bold text-[#1a241a] border-b border-[#d1d9cf]/50 pb-3">Your Earned Returns</h3>
+          
+          <div class="space-y-4 pt-4">
+            <div>
+              <p class="text-[10px] text-[#5a6b5a] font-mono">1. WE RENT SPACE FROM YOU (Guaranteed)</p>
+              <p class="text-2xl font-bold text-[#4a5d4a]" id="rent-outcome">£250 / month</p>
+              <p class="text-[9px] text-[#5a6b5a] leading-tight">Fixed monthly rent paid directly to you. We bear 100% of the machine hardware, 4G support & replenishment cost.</p>
+            </div>
+
+            <div class="border-t border-[#d1d9cf]/40 pt-3">
+              <p class="text-[10px] text-[#5a6b5a] font-mono">2. YOU LEASE THE MACHINE (Maximum Profit)</p>
+              <p class="text-2xl font-bold text-[#1a241a]" id="lease-revenue">£13,540 / yr</p>
+              <p class="text-[9px] text-[#5a6b5a] leading-tight">After machine lease, backup maintenance, and inventory expenses. You pockets 100% of profit margins.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contact" class="block w-full text-center py-3.5 bg-[#4a5d4a] hover:bg-[#3c4a3c] text-white font-semibold rounded-xl text-xs uppercase tracking-wider font-sans transition-colors shadow-xs">
+          Claim Placement Valuation
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const footfallSlider = document.getElementById('footfall-input');
+    const convSlider = document.getElementById('conv-input');
+    const valueSlider = document.getElementById('value-input');
+
+    const footfallVal = document.getElementById('footfall-val');
+    const convVal = document.getElementById('conv-val');
+    const valueVal = document.getElementById('value-val');
+
+    const rentOutcome = document.getElementById('rent-outcome');
+    const leaseRevenue = document.getElementById('lease-revenue');
+
+    function updateCalculations() {
+      const footfall = parseInt(footfallSlider.value);
+      const conv = parseFloat(convSlider.value) / 100;
+      const val = parseFloat(valueSlider.value);
+
+      // Display slider outputs
+      footfallVal.innerText = footfall.toLocaleString() + ' visitors';
+      convVal.innerText = convSlider.value + '% buying';
+      valueVal.innerText = '£' + val.toFixed(2);
+
+      // Guaranteed Rent math
+      let baseRent = 150;
+      if (footfall > 30000) baseRent = 450;
+      else if (footfall > 15000) baseRent = 300;
+      else if (footfall > 8000) baseRent = 250;
+      else if (footfall > 4000) baseRent = 200;
+      rentOutcome.innerText = '£' + baseRent + ' / month';
+
+      // Lease business math
+      // Weekly Sales = Footfall * Conversion
+      const weeklySalesQty = footfall * conv;
+      const yearlyRevenue = weeklySalesQty * val * 52;
+      // Net margins assuming standard 45% product margins, minus rental depreciation of machinery
+      const annualMargin = (yearlyRevenue * 0.45) - 2200; 
+      const estimatedProfit = Math.max(0, annualMargin);
+
+      leaseRevenue.innerText = '£' + Math.round(estimatedProfit).toLocaleString() + ' / yr';
+    }
+
+    if(footfallSlider && convSlider && valueSlider) {
+      footfallSlider.addEventListener('input', updateCalculations);
+      convSlider.addEventListener('input', updateCalculations);
+      valueSlider.addEventListener('input', updateCalculations);
+      updateCalculations();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "EcoVending ROI Calculator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Rent or Lease Income Estimator"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section description",
+      "default": "Estimate how much secure rental income your floor space can generate, or calculate yields when leasing a locker from us."
+    }
+  ],
+  "presets": [
+    {
+      "name": "EcoVending ROI Calculator",
+      "category": "Calculator"
+    }
+  ]
+}
+{% endschema %}
